@@ -1,0 +1,34 @@
+<aside class="sidebar">
+    <div class="nav-sections">
+        @for (section of sections; track section.title) {
+        <div class="section-group">
+            <span class="section-title">{{ section.title }}</span>
+            <ul class="nav-list">
+                @for (item of section.items; track item.route) {
+                <li>
+                    <a [routerLink]="item.route" routerLinkActive="active" class="nav-link">
+                        <i [class]="item.iconClass + ' nav-icon'"></i>
+                        <span class="nav-label">{{ item.label }}</span>
+                        @if (item.badge) {
+                        <span class="nav-badge" [ngClass]="item.badgeType || 'info'">
+                            {{ item.badge }}
+                        </span>
+                        }
+                    </a>
+                </li>
+                }
+            </ul>
+        </div>
+        }
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="footer-brand">
+            <img src="images/brand.png" alt="Rainha" class="footer-icon" />
+            <div class="agent-version">
+                <span>Rainha Gerenciador</span>
+                <span class="version-tag">v0.1.0-alpha</span>
+            </div>
+        </div>
+    </div>
+</aside>
