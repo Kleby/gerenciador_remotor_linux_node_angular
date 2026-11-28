@@ -1,5 +1,5 @@
 import  {config}  from "dotenv";
-import { object, enum as enum_, string, coerce, url, treeifyError} from "zod"
+import { object, enum as enum_, string, coerce, url, prettifyError} from "zod"
 
 config();
 
@@ -17,7 +17,7 @@ if(!parsedEnv.success){
     console.error("**********************************************")
     console.error("***  CONFIGURAÇÕES DE AMBIENTE INVÁLIDAS   ***");
     console.error("**********************************************\n");
-    console.error("Error: ", treeifyError(parsedEnv.error))
+    console.error("Error: ", prettifyError(parsedEnv.error))
     console.error("**********************************************\n");
     process.exit(1);
 };

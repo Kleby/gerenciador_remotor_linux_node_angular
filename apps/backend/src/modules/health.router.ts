@@ -6,7 +6,7 @@ export async function healthRoutes(app: FastifyInstance): Promise<void> {
       status: "ok",
       application: "Rainha System Shell",
       version: "0.1.0",
-      timestamp: new Date().toISOString(),
+      timestamp: new Date().toLocaleString()
     };
   });
 }

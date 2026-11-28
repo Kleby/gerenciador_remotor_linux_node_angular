@@ -1,13 +1,13 @@
 {
-  "name": "gerenciador_remoto_linux_node_angular",
+  "name": "rainha_system_shell",
   "version": "0.1.0",
   "private": true,
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev:backend": "pnpm --filter @nexus-shell/backend dev",
-    "build:backend": "pnpm --filter @nexus-shell/backend build",
-    "test:backend": "pnpm --filter @nexus-shell/backend test"
+    "dev:backend": "pnpm --filter @rainha_system_shell/backend dev",
+    "build:backend": "pnpm --filter @rainha_system_shell/backend build",
+    "test:backend": "pnpm --filter @rainha_system_shell/backend test"
   },
   "keywords": [],
   "author": "",
