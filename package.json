@@ -1,0 +1,23 @@
+{
+  "name": "gerenciador_remoto_linux_node_angular",
+  "version": "0.1.0",
+  "private": true,
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:backend": "pnpm --filter @nexus-shell/backend dev",
+    "build:backend": "pnpm --filter @nexus-shell/backend build",
+    "test:backend": "pnpm --filter @nexus-shell/backend test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.1.2",
+      "onFail": "download"
+    }
+  },
+  "type": "module"
+}

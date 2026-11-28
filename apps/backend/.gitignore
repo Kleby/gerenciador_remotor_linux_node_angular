@@ -1,0 +1,10 @@
+
+node_modules/
+dist/
+.env
+coverage/
+*.db
+*.db-shm
+*.db-wal
+*.config.ts
+*.config.json
