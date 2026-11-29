@@ -3,6 +3,7 @@ import Database from "better-sqlite3";
 import type { FastifyPluginAsync } from "fastify";
 
 import { envData } from "../config/env.js";
+import { runMigrations } from "../database/migrations/index.js"
 
 import { mkdirSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
@@ -24,6 +25,9 @@ const databasePlugin: FastifyPluginAsync = async (app) => {
   db.pragma("busy_timeout = 5000");
   db.pragma("synchronous = NORMAL");
 
+  runMigrations(db);
+  app.decorate('db', db);
+
   app.log.info({databasePath}, "Conexão com SQLite estabelecida!");
 
   app.addHook('onClose', async() =>{
@@ -35,5 +39,5 @@ const databasePlugin: FastifyPluginAsync = async (app) => {
 };
 
 export default fp(databasePlugin, {
-    name: 'database-plugin',
+    name: 'database-plugin'
 });

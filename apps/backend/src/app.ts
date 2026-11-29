@@ -3,7 +3,8 @@ import cors from "@fastify/cors";
 
 import { envData } from "./config/env.js"; 
 import { loggerOptions } from "./plugins/logger.js";
-import { healthRoutes } from "./modules/health.router.js";
+import { healthRoutes } from "./modules/health/health.router.js";
+import databasePlugin  from './plugins/database.js'
 
 export async function buildApp(){
     const app = Fastify({
@@ -14,6 +15,8 @@ export async function buildApp(){
         origin: envData.FRONTEND_URL,
     }) ;
 
+    await app.register(databasePlugin);
+    
     await app.register(healthRoutes);
 
     app.get("/", async () => {
