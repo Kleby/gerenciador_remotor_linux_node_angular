@@ -1,23 +1,5 @@
 import Database from "better-sqlite3";
-
-export interface UserRecord {
-  id: number;
-  username: string;
-  password_hash: string;
-  full_name: string;
-  role: "admin" | "operator" | "viewer";
-  status: "active" | "inactive" | "locked";
-  created_at: string;
-  updated_at: string;
-  last_login_at: string | null;
-}
-
-export interface CreateUserData {
-  username: string;
-  password_hash: string;
-  full_name: string;
-  role: "admin" | "operator" | "viewer";
-}
+import { CreateUserData, UserRecord } from "../types/user.type.js";
 
 export function createUserRepository(db: Database.Database) {
   const selectUsers = "SELECT * FROM users";

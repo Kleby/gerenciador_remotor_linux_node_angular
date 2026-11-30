@@ -11,22 +11,22 @@ const migrations: Migration[] = [
         'version': 1,
         'name': 'create_users_table',
         'up': `
-            CREATE TABLER user (
-                id INTEGER PRIMARY KEU AUTOINCREMENT,
+            CREATE TABLE users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
                 username TEXT NOT NULL UNIQUE COLLATE NOCASE,
                 password_hash TEXT NOT NULL,
                 full_name TEXT NOT NULL,
                 role TEXT NOT NULL DEFAULT 'operator' 
                     CHECK (role IN ('admin', 'operator', 'view')),
-                status TEXT NOT NULL DEFAUL 'active'
+                status TEXT NOT NULL DEFAULT 'active'
                     CHECK (status IN ('active', 'inactive', 'locked')),
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 last_login_at TEXT
             );
 
-            CREATE INDEX idx_users_status ON users(status)
-            CREATE INDEX idx_users_role ON users(role)
+            CREATE INDEX idx_users_status ON users(status);
+            CREATE INDEX idx_users_role ON users(role);
         `
     },
 ];
