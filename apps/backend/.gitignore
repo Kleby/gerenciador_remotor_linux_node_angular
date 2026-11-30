@@ -8,3 +8,5 @@ coverage/
 *.db-wal
 *.config.ts
 *.config.json
+
+/src/scripts

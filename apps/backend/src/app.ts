@@ -2,9 +2,15 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 
 import { envData } from "./config/env.js"; 
+import databasePlugin  from './plugins/database.js'
+
 import { loggerOptions } from "./plugins/logger.js";
 import { healthRoutes } from "./modules/health/health.router.js";
-import databasePlugin  from './plugins/database.js'
+import jwtPlugin from "./plugins/jwt.js";
+
+import authRoutes from "./modules/auth/routers/auth.router.js";
+
+
 
 export async function buildApp(){
     const app = Fastify({
@@ -16,8 +22,10 @@ export async function buildApp(){
     }) ;
 
     await app.register(databasePlugin);
+    await app.register(jwtPlugin);
     
     await app.register(healthRoutes);
+    await app.register(authRoutes);
 
     app.get("/", async () => {
         return {

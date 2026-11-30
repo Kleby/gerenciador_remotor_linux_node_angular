@@ -10,6 +10,7 @@ const encSchema = object({
     JWT_SECRET: string().min(32, "O JWT_SECRET deve ter no mínimo 32 caracteres!"),
     FRONTEND_URL: url().default(process.env.FRONTEND_URL!.toString()),
     DATABASE_PATH: string().min(1).default(process.env.DATABASE_PATH!.toString()),
+    EXPIRESIN: string().default(process.env.EXPIRESIN!.toString())
 });
 
 const parsedEnv = encSchema.safeParse(process.env);

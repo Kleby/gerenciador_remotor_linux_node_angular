@@ -15,6 +15,7 @@ const migrations: Migration[] = [
                 id INTEGER PRIMARY KEU AUTOINCREMENT,
                 username TEXT NOT NULL UNIQUE COLLATE NOCASE,
                 password_hash TEXT NOT NULL,
+                full_name TEXT NOT NULL,
                 role TEXT NOT NULL DEFAULT 'operator' 
                     CHECK (role IN ('admin', 'operator', 'view')),
                 status TEXT NOT NULL DEFAUL 'active'
