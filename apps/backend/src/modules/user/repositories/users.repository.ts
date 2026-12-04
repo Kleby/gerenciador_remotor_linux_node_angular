@@ -5,7 +5,7 @@ export function createUserRepository(db: Database.Database) {
   const selectUsers = "SELECT * FROM users";
 
   const findByUsername = db.prepare(`${selectUsers} WHERE username = ?`);
-  const findById = db.prepare(`${selectUsers} WHERE id = ?`);
+  const findById =  db.prepare(`${selectUsers} WHERE id = ?`);
   const createUser = db.prepare(`
             INSERT INTO users ( username, password_hash, full_name, role )
                     VALUES (@username, @password_hash, @full_name, @role)
@@ -15,8 +15,8 @@ export function createUserRepository(db: Database.Database) {
             WHERE id = ?
         `);
   const updateStatus = db.prepare(` UPDATE users SET status = ? WHERE id = ?`);
-
-  return {
+   
+  return {   
     findByUsername(username: string){
         return findByUsername.get(username) as UserRecord | undefined;
     },
@@ -30,7 +30,7 @@ export function createUserRepository(db: Database.Database) {
     },
 
     updateLastLogin(id: number){
-        return updateLastLogin.run(id);
+        return updateLastLogin.run
     },
 
     updateStatus(id: number, status: string){

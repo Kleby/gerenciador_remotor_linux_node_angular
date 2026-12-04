@@ -29,6 +29,34 @@ const migrations: Migration[] = [
             CREATE INDEX idx_users_role ON users(role);
         `
     },
+    {
+        "version": 2,
+        "name": "create_host_table",
+        "up" : `
+            CREATE TABLE hosts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                hostname TEXT NOT NULL,
+                description TEXT,
+                ssh_port INTEGER NOT NULL DEFAULT 22
+                    CHECK (ssh_port BETWEEN 1 AND 65535),
+                ssh_username TEXT NOT NULL,
+                auth_method TEXT NOT NULL DEFAULT 'private_key'
+                    CHECK (
+                        auth_method IN ('private_key', 'password', 'agent')    
+                    ),
+                os_type TEXT,
+                status TEXT NOT NULL DEFAULT 'unknown'
+                    CHECK( status IN ('online', 'offline', 'connecting', 'unknown')),
+                last_seen_at TEXT,
+                create_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+            
+            CREATE INDEX idx_host_status ON hosts (status);
+            CREATE INDEX idx_hosts_name ON hosts (name);
+            `
+    }
 ];
 
 

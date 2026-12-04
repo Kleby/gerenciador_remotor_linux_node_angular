@@ -12,6 +12,7 @@ import { loggerOptions } from "./plugins/logger.js";
 import { healthRoutes } from "./modules/health/health.router.js";
 
 import authRoutes from "./modules/auth/routers/auth.router.js";
+import hostRoutes from "./modules/hosts/routes/host.router.js";
 
 
 
@@ -30,6 +31,7 @@ export async function buildApp(){
 
     await app.register(healthRoutes);
     await app.register(authRoutes);
+    await app.register(hostRoutes);
 
     app.get("/", async () => {
         return {
@@ -38,6 +40,9 @@ export async function buildApp(){
             message: "API Funcionando"
         }
     });
+
+    console.log("ROtas registradas")
+    console.log(app.printRoutes())
 
     return app;
 }

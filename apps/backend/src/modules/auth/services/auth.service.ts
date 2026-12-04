@@ -8,13 +8,11 @@ interface JwtSigner {
 
 export function createAuthService(userRepository: UserRepository, jwt: JwtSigner){
     return {
-        async login(username: string, password: string){
-            
+        async login(username: string, password: string) {            
             const user = userRepository.findByUsername(username);            
             if(!user || user.status !== 'active'){
                 return null;
             }           
-
             const passwordIsValid = await verify(user.password_hash, password);
             if (!passwordIsValid) return null;
 

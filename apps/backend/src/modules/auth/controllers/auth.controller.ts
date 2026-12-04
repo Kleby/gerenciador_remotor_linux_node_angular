@@ -5,7 +5,8 @@ interface AuthService {
     login(username: string, password: string):Promise<unknown>;
 }
 
-export function createAuthController(authService: AuthService){
+
+export function createAuthController(authService: AuthService){   
     return {
         async login(request: FastifyRequest, reply: FastifyReply){
             const validation = loginSchema.safeParse(request.body);
@@ -24,8 +25,7 @@ export function createAuthController(authService: AuthService){
                     error: 'INVALID_CREDENTIALS',
                     message: 'Usuário ou senha inválidas' 
                 })
-            }
-            
+            }          
             return reply.status(200).send(result)
         }
     }
